@@ -1,0 +1,141 @@
+MENU
+1-12  : Résoudre le problème N
+c     : Étude de complexité
+q     : Quitter
+
+  Votre choix : 5
+
+  Algorithme pour la proposition initiale :
+  1 : Nord-Ouest
+  2 : Balas-Hammer
+  Votre choix (1/2) : 2
+ FICHIER : problem05.txt   |   MÉTHODE INITIALE : BH
+  Fournisseurs n=3, Clients m=3
+  Σ provisions = 75  |  Σ commandes = 75
+  Problème équilibré : OK
+
++-------+-------+-------+-------+-------+
+|           MATRICE DES COÛTS           |
++-------+-------+-------+-------+-------+
+|       |  C1   |  C2   |  C3   | Prov  |
++-------+-------+-------+-------+-------+
+|  P1   |   5   |   7   |   8   |  25   |
+|  P2   |   6   |   8   |   5   |  25   |
+|  P3   |   6   |   7   |   7   |  25   |
++-------+-------+-------+-------+-------+
+|  Dem  |  35   |  20   |  20   |       |
++-------+-------+-------+-------+-------+
+
+  ALGORITHME BALAS-HAMMER
+
+  --- Étape 1 ---
+  Pénalités lignes   : P1=2  P2=1  P3=1
+  Pénalités colonnes : C1=1  C2=0  C3=2
+  Ligne(s) de pénalité max (2) : ['P1']
+  Arête choisie : P1 -> C1 = 25  (coût unitaire = 5)
+  Ligne P1 saturée.
+
+  --- Étape 2 ---
+  Pénalités lignes   : P2=1  P3=1
+  Pénalités colonnes : C1=0  C2=1  C3=2
+  Colonne(s) de pénalité max (2) : ['C3']
+  Arête choisie : P2 -> C3 = 20  (coût unitaire = 5)
+  Colonne C3 saturée.
+
+  --- Étape 3 ---
+  Pénalités lignes   : P2=2  P3=1
+  Pénalités colonnes : C1=0  C2=1
+  Ligne(s) de pénalité max (2) : ['P2']
+  Arête choisie : P2 -> C1 = 5  (coût unitaire = 6)
+  Ligne P2 saturée.
+
+  --- Étape 4 ---
+  Pénalités lignes   : P3=1
+  Pénalités colonnes : C1=6  C2=7
+  Colonne(s) de pénalité max (7) : ['C2']
+  Arête choisie : P3 -> C2 = 20  (coût unitaire = 7)
+  Colonne C2 saturée.
+
+  --- Étape 5 ---
+  Pénalités lignes   : P3=6
+  Pénalités colonnes : C1=6
+  Ligne(s) de pénalité max (6) : ['P3']
+  Arête choisie : P3 -> C1 = 5  (coût unitaire = 6)
+  [Dégénérescence] P3 et C1 épuisés simultanément
+
+  Cases de base obtenues : 5  |  Requis : 5
++-------+-------+-------+-------+-------+
+|       PROPOSITION INITIALE (BH)       |
++-------+-------+-------+-------+-------+
+|       |  C1   |  C2   |  C3   | Prov  |
++-------+-------+-------+-------+-------+
+|  P1   |  25   |  --   |  --   |  25   |
+|  P2   |   5   |  --   |  20   |  25   |
+|  P3   |   5   |  20   |  --   |  25   |
++-------+-------+-------+-------+-------+
+|  Dem  |  35   |  20   |  20   |       |
++-------+-------+-------+-------+-------+
+
+  Coût initial : 425
+  Temps BH : 0.4519 ms
+
+  ITÉRATION 1
++-------+-------+-------+-------+-------+
+|        PROPOSITION DE TRANSPORT       |
++-------+-------+-------+-------+-------+
+|       |  C1   |  C2   |  C3   | Prov  |
++-------+-------+-------+-------+-------+
+|  P1   |  25   |  --   |  --   |  25   |
+|  P2   |   5   |  --   |  20   |  25   |
+|  P3   |   5   |  20   |  --   |  25   |
++-------+-------+-------+-------+-------+
+|  Dem  |  35   |  20   |  20   |       |
++-------+-------+-------+-------+-------+
+
+  Coût total de la proposition : 425
+
+  Cases de base : 5  (requis : 5) → [OK]
+
+  Potentiels u : ['u1=0', 'u2=1', 'u3=1']
+  Potentiels v : ['v1=5', 'v2=6', 'v3=4']
++---------+---------+---------+---------+
+|TABLE DES COÛTS POTENTIELS  (u_i + v_j)|
++---------+---------+---------+---------+
+|         |  v1=5   |  v2=6   |  v3=4   |
+|   u_i   |   C1    |   C2    |   C3    |
++---------+---------+---------+---------+
+|  u1=0   |    5    |    6    |    4    |
+|  u2=1   |    6    |    7    |    5    |
+|  u3=1   |    6    |    7    |    5    |
++---------+---------+---------+---------+
+
++-----------+-----------+-----------+-----------+
+| TABLE DES COÛTS MARGINAUX  (c_ij - u_i - v_j) |
++-----------+-----------+-----------+-----------+
+|           |    C1     |    C2     |    C3     |
++-----------+-----------+-----------+-----------+
+|    P1     |  [BASE]   |     1     |     4     |
+|    P2     |  [BASE]   |     1     |  [BASE]   |
+|    P3     |  [BASE]   |  [BASE]   |     2     |
++-----------+-----------+-----------+-----------+
+
+
+  ✓ Tous les coûts marginaux >= 0 : PROPOSITION OPTIMALE !
+
+  SOLUTION OPTIMALE
++-------+-------+-------+-------+-------+
+|     SOLUTION OPTIMALE  (init: BH)     |
++-------+-------+-------+-------+-------+
+|       |  C1   |  C2   |  C3   | Prov  |
++-------+-------+-------+-------+-------+
+|  P1   |  25   |  --   |  --   |  25   |
+|  P2   |   5   |  --   |  20   |  25   |
+|  P3   |   5   |  20   |  --   |  25   |
++-------+-------+-------+-------+-------+
+|  Dem  |  35   |  20   |  20   |       |
++-------+-------+-------+-------+-------+
+
+  Coût optimal : 425
+  Temps marche-pied : 0.6129 ms
+  Temps total : 1.0647 ms
+
